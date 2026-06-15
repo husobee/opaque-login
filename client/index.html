@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OPAQUE Login Demo</title>
+    <style>
+      :root {
+        --bg: #0f1117;
+        --panel: #181b24;
+        --border: #2a2f3a;
+        --text: #e6e8ee;
+        --muted: #9aa3b2;
+        --accent: #6ea8fe;
+        --ok: #4ade80;
+        --err: #f87171;
+        --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        line-height: 1.5;
+      }
+      .wrap { max-width: 920px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+      .lede { color: var(--muted); margin: 0 0 2rem; max-width: 60ch; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+      @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.25rem;
+      }
+      .card h2 { margin: 0 0 .9rem; font-size: 1.05rem; }
+      label { display: block; font-size: .8rem; color: var(--muted); margin: .6rem 0 .2rem; }
+      input {
+        width: 100%;
+        padding: .55rem .65rem;
+        background: #0d0f15;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text);
+        font-size: .95rem;
+      }
+      input:focus { outline: none; border-color: var(--accent); }
+      button {
+        margin-top: 1rem;
+        width: 100%;
+        padding: .6rem;
+        background: var(--accent);
+        color: #06101f;
+        font-weight: 600;
+        border: 0;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: .95rem;
+      }
+      button:disabled { opacity: .5; cursor: default; }
+      .log {
+        margin-top: 1.5rem;
+        background: #0a0c11;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1rem 1.1rem;
+        font-family: var(--mono);
+        font-size: .82rem;
+        white-space: pre-wrap;
+        min-height: 8rem;
+        max-height: 22rem;
+        overflow-y: auto;
+      }
+      .log .send { color: var(--accent); }
+      .log .recv { color: #c4b5fd; }
+      .log .ok { color: var(--ok); }
+      .log .err { color: var(--err); }
+      .log .dim { color: var(--muted); }
+      footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
+      code { font-family: var(--mono); color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>OPAQUE Login Demo</h1>
+      <p class="lede">
+        An asymmetric PAKE (RFC&nbsp;9807). The password never leaves the browser —
+        the server only ever sees blinded values and MACs. Register a credential,
+        then log in, and watch the four protocol messages cross the wire below.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h2>1 · Register</h2>
+          <label for="reg-email">Email</label>
+          <input id="reg-email" type="email" autocomplete="off" value="alice@example.com" />
+          <label for="reg-pass">Password</label>
+          <input id="reg-pass" type="password" autocomplete="off" value="correct horse battery staple" />
+          <button id="reg-btn">Register</button>
+        </div>
+
+        <div class="card">
+          <h2>2 · Login</h2>
+          <label for="log-email">Email</label>
+          <input id="log-email" type="email" autocomplete="off" value="alice@example.com" />
+          <label for="log-pass">Password</label>
+          <input id="log-pass" type="password" autocomplete="off" value="correct horse battery staple" />
+          <button id="log-btn">Log in</button>
+        </div>
+      </div>
+
+      <div id="log" class="log"><span class="dim">Protocol log — actions appear here.</span></div>
+
+      <footer>
+        P256-SHA256 ciphersuite · Argon2id KSF · hand-rolled TypeScript client over
+        <code>@noble/curves</code>, wire-compatible with a <code>bytemare/opaque</code> Go server.
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
